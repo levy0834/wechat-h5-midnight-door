@@ -27,7 +27,10 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
-          enablement: enabled
+          enablement: true
+          source:
+            branch: main
+            path: /
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
