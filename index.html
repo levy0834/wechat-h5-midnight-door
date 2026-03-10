@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>半夜别开门</title>
+    <meta
+      name="description"
+      content="微恐风微信 H5 判断挑战：三条线索，两种选择，半夜有人敲门，你敢不敢开？"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen start-screen active" id="start-screen">
+        <div class="brand-pill">微信 H5 · 微恐冲分挑战</div>
+        <h1>半夜别开门</h1>
+        <p class="tagline">三条线索、两种选择：半夜有人敲门，你敢不敢开？</p>
+
+        <div class="hero-door">
+          <div class="peephole glow"></div>
+          <div class="door-scratch"></div>
+          <div class="door-scratch short"></div>
+        </div>
+
+        <div class="intro-card">
+          <h2>玩法 3 秒懂</h2>
+          <ul>
+            <li>看敲门节奏、门外话术、猫眼影子</li>
+            <li>正常来客就 <strong>开门</strong></li>
+            <li>不对劲的东西就 <strong>顶门</strong></li>
+          </ul>
+        </div>
+
+        <div class="stat-chips">
+          <div class="chip"><span>局时</span><strong>55 秒</strong></div>
+          <div class="chip"><span>操作</span><strong>开门 / 顶门</strong></div>
+          <div class="chip"><span>最高分</span><strong id="best-score-start">0</strong></div>
+        </div>
+
+        <button class="primary-btn" id="start-btn" type="button">开始守门</button>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" aria-live="polite">
+        <header class="topbar">
+          <div class="top-item">
+            <span>分数</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="top-item accent">
+            <span>连击</span>
+            <strong id="combo-value">x0</strong>
+          </div>
+          <div class="top-item warn">
+            <span>倒计时</span>
+            <strong id="clock-value">55.0</strong>
+          </div>
+        </header>
+
+        <section class="life-panel">
+          <div class="life-box safe">
+            <span>安全值</span>
+            <strong id="safety-value">3</strong>
+          </div>
+          <div class="life-box human">
+            <span>人情值</span>
+            <strong id="humanity-value">3</strong>
+          </div>
+          <div class="life-box round">
+            <span>第几次敲门</span>
+            <strong id="round-value">1</strong>
+          </div>
+        </section>
+
+        <section class="door-panel">
+          <div class="door-panel-head">
+            <div>
+              <p class="tiny-label">猫眼视角</p>
+              <h2 id="visitor-name">楼道里有人</h2>
+            </div>
+            <div class="response-box">
+              <span>这一拍只给你</span>
+              <strong id="response-value">4.0s</strong>
+            </div>
+          </div>
+
+          <div class="peephole-view" id="peephole-view">
+            <div class="peephole-core" id="peephole-icon">◉</div>
+            <p id="peephole-text">猫眼里像是一个模糊人影。</p>
+          </div>
+
+          <div class="timer-bar">
+            <div class="timer-fill" id="timer-fill"></div>
+          </div>
+
+          <ul class="clue-list">
+            <li><span>敲门节奏</span><strong id="clue-knock">—</strong></li>
+            <li><span>门外话术</span><strong id="clue-line">—</strong></li>
+            <li><span>猫眼细节</span><strong id="clue-peek">—</strong></li>
+          </ul>
+        </section>
+
+        <section class="feedback-box" id="feedback-box">
+          <p class="feedback-title" id="feedback-title">别慌，先看线索。</p>
+          <p class="feedback-detail" id="feedback-detail">开错一次，今晚可能真睡不踏实。</p>
+        </section>
+
+        <section class="choice-panel">
+          <button class="choice-btn open" id="open-btn" type="button">开门</button>
+          <button class="choice-btn bar" id="bar-btn" type="button">顶门</button>
+        </section>
+      </section>
+
+      <section class="screen result-screen" id="result-screen">
+        <div class="brand-pill">结算</div>
+        <h2 id="result-title">整栋楼最硬门神</h2>
+        <p class="result-score"><span>本局得分</span><strong id="final-score">0</strong></p>
+        <p class="result-score sub"><span>历史最高</span><strong id="best-score-result">0</strong></p>
+
+        <div class="result-card">
+          <p id="result-summary">你这门守得像有编制，楼道里的风都得先打报告。</p>
+          <textarea id="share-text" readonly></textarea>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="restart-btn" type="button">再守一把</button>
+          <button class="secondary-btn" id="copy-btn" type="button">复制战绩文案</button>
+        </div>
+        <p class="copy-hint" id="copy-hint">发群里之前，先确认你没有把外卖小哥也算成阿飘。</p>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
